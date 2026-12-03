@@ -2,11 +2,20 @@
 name = "agentops-lab"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.9",
+]
+
+[project.optional-dependencies]
+embeddings = ["fastembed"]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
 ]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
+markers = ["integration: nécessite la base lancée (docker compose up -d)"]
+addopts = "-m 'not integration'"

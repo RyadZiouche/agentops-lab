@@ -18,7 +18,7 @@ def ingerer(chemin: Path, embedder: Embedder, conn, taille: int = 200, overlap: 
 
 def creer_embedder() -> Embedder:
     nom = os.environ.get("EMBEDDER", "fake")
-    if nom == "fake":
+    if nom == "fastembed":
         return FakeEmbedder()
     raise ValueError(f"EMBEDDER inconnu : {nom}")
 
